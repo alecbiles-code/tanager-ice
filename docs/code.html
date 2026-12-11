@@ -3,28 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Code &amp; Pipeline · The Polar Gap</title>
+<title>Pipeline source: tanager-ice</title>
 <meta name="description" content="Browse the scene-agnostic Python pipeline behind The Polar Gap: 26 numbered scripts plus a tested primitives package.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opt@0,8..60;1,8..60&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<div class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="index.html"><span class="dot"></span>The Polar Gap</a>
-    <nav class="nav">
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="index.html">tanager-ice <span>/ the polar gap</span></a>
+    <nav>
       <a href="index.html">Memo</a>
-      <a href="code.html">Code &amp; pipeline</a>
-      <a class="cta" href="https://github.com/alecbiles-code/tanager-ice" target="_blank" rel="noopener">GitHub&nbsp;↗</a>
+      <a href="index.html#results">Results</a>
+      <a href="code.html" aria-current="page">Pipeline source</a>
+      <a href="Tanager_Arctic_Cryosphere_Memo.docx" download>Memo (.docx)</a>
+      <a href="https://github.com/alecbiles-code/tanager-ice">GitHub</a>
     </nav>
   </div>
-</div>
+</header>
 
-<div class="shell with-toc">
+<div class="wrap shell">
   <aside class="toc" id="toc">
     <p class="lbl">Pipeline</p>
     <a href="#pkg">Core package</a>
@@ -35,26 +37,18 @@
   </aside>
 
   <main>
-    <div class="codeintro">
-      <div class="eyebrow" style="color:var(--teal)">Reproducibility</div>
-      <h1 style="font-family:var(--serif);font-weight:700;color:var(--navy);font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.15;margin:.3rem 0 1rem;letter-spacing:-.015em">The pipeline behind every figure</h1>
-      <p style="font-size:1.05rem;color:var(--ink-soft);line-height:1.7;margin:0 0 1.2rem">
-        Every number and figure in the memo comes from a single scene-agnostic Python pipeline: <b>26 numbered scripts</b> that run end-to-end from the public STAC item, plus a <b>tested primitives package</b>. Each numeric primitive carries a known-answer test, and every retrieval and guard was validated on synthetic data in both directions, including deliberately null cases, before touching a real scene.
-      </p>
-      <p style="font-size:1.05rem;color:var(--ink-soft);line-height:1.7;margin:0 0 1.4rem">
-        Expand any file below to read its full source in place, or open it on GitHub. The scripts are numbered in run order; the package holds the reusable operators they share.
-      </p>
-      <div class="callout-note" style="margin:0">
-        <b>Run order.</b> The numbered scripts are designed to run in sequence (<code>01</code> → <code>26</code>); each writes its outputs to <code>outputs/</code> and the later scripts read them. See the repository <a href="https://github.com/alecbiles-code/tanager-ice/blob/main/README.md" target="_blank" rel="noopener">README</a> for setup and the <code>pyproject.toml</code> for dependencies.
-      </div>
+    <div class="intro">
+      <h1>The pipeline behind every figure</h1>
+      <p>Every number and figure in the memo comes from one scene-agnostic Python pipeline: 26 numbered scripts that run end to end from the public STAC item, plus a primitives package with known-answer tests. Every retrieval and guard was validated on synthetic data in both directions, including deliberately null cases, before it touched a real scene.</p>
+      <p>Open any file below to read its source in place, or follow the link to GitHub. Scripts are numbered in run order; each writes to <code>outputs/</code> and later scripts read from it. Setup is in the <a href="https://github.com/alecbiles-code/tanager-ice#setup">README</a>; dependencies are in <code>pyproject.toml</code>.</p>
     </div>
 
     <section class="stage" id="pkg">
       <div class="stage-h"><span class="st-n">primitives</span><h2>Core package: tanager_ice/</h2></div>
-      <p style="font-family:var(--sans);font-size:.92rem;color:var(--ink-soft);margin:.2rem 0 1.2rem">Reusable, tested primitives: scene I/O, spectral-shape retrieval operators, split-conformal uncertainty, and class separability. Every numeric primitive carries a known-answer test.</p>
+      <p>Reusable, tested primitives: scene I/O, spectral-shape retrieval operators, split-conformal uncertainty, and class separability. Every numeric primitive carries a known-answer test.</p>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">tanager_ice/__init__.py</div>
             <div class="fdesc">tanager_ice: STAC ingest -&gt; spectral retrievals -&gt; conformal uncertainty -&gt; degradation, for the Tanager snow/ice hyperspectral characterisation project.</div>
@@ -74,14 +68,14 @@ except Exception:  # pragma: no cover
 __version__ = &quot;0.1.0&quot;
 __all__ = [&quot;spectral&quot;, &quot;separability&quot;, &quot;uncertainty&quot;, &quot;io&quot;]
 </code></pre></div>
-        <div class="srcbar"><span>__init__.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/tanager_ice/__init__.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>__init__.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/tanager_ice/__init__.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">tanager_ice/io.py</div>
-            <div class="fdesc">tanager_ice.io ============== Load a Tanager Open-Data (release 2) scene.</div>
+            <div class="fdesc">Load a Tanager Open-Data (release 2) scene.</div>
           </div>
           <div class="meta-right">
             <span class="badge">322 lines</span>
@@ -410,14 +404,14 @@ def to_pixel_table(cube, valid=None):
         keep &amp;= valid.reshape(-1)
     return X[keep], idx[keep], keep
 </code></pre></div>
-        <div class="srcbar"><span>io.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/tanager_ice/io.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>io.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/tanager_ice/io.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">tanager_ice/spectral.py</div>
-            <div class="fdesc">tanager_ice.spectral ===================== Spectral-shape retrieval primitives for Tanager TOA radiance.</div>
+            <div class="fdesc">Spectral-shape retrieval primitives for Tanager TOA radiance.</div>
           </div>
           <div class="meta-right">
             <span class="badge">182 lines</span>
@@ -606,14 +600,14 @@ def sediment_index(spec, wl, blue_nm=490.0, red_nm=680.0,
     b, r = s[..., ib], s[..., ir]
     return (r - b) / (r + b + 1e-12)
 </code></pre></div>
-        <div class="srcbar"><span>spectral.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/tanager_ice/spectral.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>spectral.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/tanager_ice/spectral.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">tanager_ice/uncertainty.py</div>
-            <div class="fdesc">tanager_ice.uncertainty ======================== Calibrated per-pixel uncertainty via split conformal prediction -- the project&#x27;s core differentiator. Two modes:</div>
+            <div class="fdesc">Calibrated per-pixel uncertainty via split conformal prediction -- the project&#x27;s core differentiator. Two modes:</div>
           </div>
           <div class="meta-right">
             <span class="badge">80 lines</span>
@@ -700,14 +694,14 @@ def empirical_coverage(sets_or_lo_hi, truth, mode=&quot;class&quot;):
     truth = np.asarray(truth, float)
     return float(((truth &gt;= lo) &amp; (truth &lt;= hi)).mean())
 </code></pre></div>
-        <div class="srcbar"><span>uncertainty.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/tanager_ice/uncertainty.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>uncertainty.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/tanager_ice/uncertainty.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">tanager_ice/separability.py</div>
-            <div class="fdesc">tanager_ice.separability ========================= Class separability for the hand-labelled Task-2 step: prove the classes (iceberg ice / sea ice / lead-water / dirty ice / wet snow) are spectrally distinct BEFORE any modelling. If they aren&#x27;t, that reshapes the project.</div>
+            <div class="fdesc">Class separability for the hand-labelled Task-2 step: prove the classes (iceberg ice / sea ice / lead-water / dirty ice / wet snow) are spectrally distinct BEFORE any modelling. If they aren&#x27;t, that reshapes the project.</div>
           </div>
           <div class="meta-right">
             <span class="badge">98 lines</span>
@@ -812,15 +806,15 @@ def pairwise_jm(X, y, **kw):
             M[i, j] = M[j, i] = v
     return labs, M
 </code></pre></div>
-        <div class="srcbar"><span>separability.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/tanager_ice/separability.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>separability.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/tanager_ice/separability.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
     </section>
     <section class="stage" id="pipeline">
       <div class="stage-h"><span class="st-n">end-to-end</span><h2>Numbered pipeline: scripts/01 to 26</h2></div>
-      <p style="font-family:var(--sans);font-size:.92rem;color:var(--ink-soft);margin:.2rem 0 1.2rem">The full analysis, in run order, from STAC reconnaissance through the retrievals, confound tests, atmospheric-correction audit, and the multi-scene catalog survey. Each script is scene-agnostic and writes its own figure and JSON.</p>
+      <p>The full analysis, in run order, from STAC reconnaissance through the retrievals, confound tests, atmospheric-correction audit, and the multi-scene catalog survey. Each script is scene-agnostic and writes its own figure and JSON.</p>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/01_scene_recon.py</div>
             <div class="fdesc">Tanager snow/ice scene reconnaissance.</div>
@@ -1146,14 +1140,14 @@ def main() -&gt; int:
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>01_scene_recon.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/01_scene_recon.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>01_scene_recon.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/01_scene_recon.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/02_coincidence_search.py</div>
-            <div class="fdesc">find cross-sensor validation partners for the scene.</div>
+            <div class="fdesc">Find cross-sensor validation partners for the scene.</div>
           </div>
           <div class="meta-right">
             <span class="badge">231 lines</span>
@@ -1391,14 +1385,14 @@ def main() -&gt; int:
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>02_coincidence_search.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/02_coincidence_search.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>02_coincidence_search.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/02_coincidence_search.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/03_inspect_h5.py</div>
-            <div class="fdesc">download a Tanager HDF5 asset and dump its actual structure.</div>
+            <div class="fdesc">Download a Tanager HDF5 asset and dump its actual structure.</div>
           </div>
           <div class="meta-right">
             <span class="badge">206 lines</span>
@@ -1611,14 +1605,14 @@ def main() -&gt; int:
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>03_inspect_h5.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/03_inspect_h5.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>03_inspect_h5.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/03_inspect_h5.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/04_quicklook.py</div>
-            <div class="fdesc">health check the SR cube and produce a labelling basemap.</div>
+            <div class="fdesc">Health check the SR cube and produce a labelling basemap.</div>
           </div>
           <div class="meta-right">
             <span class="badge">274 lines</span>
@@ -1899,14 +1893,14 @@ def main() -&gt; int:
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>04_quicklook.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/04_quicklook.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>04_quicklook.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/04_quicklook.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/05_ac_diagnostics.py</div>
-            <div class="fdesc">is Planet&#x27;s SR atmospheric correction trustworthy over ice?</div>
+            <div class="fdesc">Is Planet&#x27;s SR atmospheric correction trustworthy over ice?</div>
           </div>
           <div class="meta-right">
             <span class="badge">247 lines</span>
@@ -2160,11 +2154,11 @@ def main() -&gt; int:
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>05_ac_diagnostics.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/05_ac_diagnostics.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>05_ac_diagnostics.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/05_ac_diagnostics.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/06_stratified_ac.py</div>
             <div class="fdesc">AC diagnostics done correctly: STRATIFIED by surface type.</div>
@@ -2443,14 +2437,14 @@ def _f(x):
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>06_stratified_ac.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/06_stratified_ac.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>06_stratified_ac.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/06_stratified_ac.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/07_edge_test.py</div>
-            <div class="fdesc">is the residual CWV/melt coupling an EDGE artifact?</div>
+            <div class="fdesc">Is the residual CWV/melt coupling an EDGE artifact?</div>
           </div>
           <div class="meta-right">
             <span class="badge">229 lines</span>
@@ -2686,14 +2680,14 @@ def main() -&gt; int:
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>07_edge_test.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/07_edge_test.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>07_edge_test.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/07_edge_test.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/08_probe_patches.py</div>
-            <div class="fdesc">what ARE the grey patches? dirty ice, wet ice, or thin ice?</div>
+            <div class="fdesc">What ARE the grey patches? dirty ice, wet ice, or thin ice?</div>
           </div>
           <div class="meta-right">
             <span class="badge">384 lines</span>
@@ -3084,14 +3078,14 @@ def _ms(x):
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>08_probe_patches.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/08_probe_patches.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>08_probe_patches.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/08_probe_patches.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/09_survey_catalog.py</div>
-            <div class="fdesc">walk the whole Tanager Open-Data STAC and rank scenes for our cryosphere hunt, so we choose from a sorted shortlist instead of clicking through 150+ scenes.</div>
+            <div class="fdesc">Walk the whole Tanager Open-Data STAC and rank scenes for our cryosphere hunt, so we choose from a sorted shortlist instead of clicking through 150+ scenes.</div>
           </div>
           <div class="meta-right">
             <span class="badge">331 lines</span>
@@ -3429,14 +3423,14 @@ def _num(x, nd=1):
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>09_survey_catalog.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/09_survey_catalog.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>09_survey_catalog.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/09_survey_catalog.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/10_segment.py</div>
-            <div class="fdesc">k-way surface segmentation + per-class SR trust gate.</div>
+            <div class="fdesc">K-way surface segmentation + per-class SR trust gate.</div>
           </div>
           <div class="meta-right">
             <span class="badge">485 lines</span>
@@ -3928,14 +3922,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>10_segment.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/10_segment.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>10_segment.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/10_segment.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/11_dem_landmask.py</div>
-            <div class="fdesc">fetch a DEM, coregister to the Tanager grid, emit: * elevation on the exact scene grid * a land/sea mask (elevation &gt; threshold) &lt;- finalises snow_terrain vs sea_ice * slope + aspect + local solar incidence &lt;- inputs for topo correction (C-corr)</div>
+            <div class="fdesc">Fetch a DEM, coregister to the Tanager grid, emit: * elevation on the exact scene grid * a land/sea mask (elevation &gt; threshold) &lt;- finalises snow_terrain vs sea_ice * slope + aspect + local solar incidence &lt;- inputs for topo correction (C-corr)</div>
           </div>
           <div class="meta-right">
             <span class="badge">226 lines</span>
@@ -4168,14 +4162,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>11_dem_landmask.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/11_dem_landmask.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>11_dem_landmask.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/11_dem_landmask.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/12_grainsize.py</div>
-            <div class="fdesc">relative snow/ice grain-size retrieval with calibrated, per-pixel uncertainty. The project&#x27;s first real retrieval (Task 3 core).</div>
+            <div class="fdesc">Relative snow/ice grain-size retrieval with calibrated, per-pixel uncertainty. The project&#x27;s first real retrieval (Task 3 core).</div>
           </div>
           <div class="meta-right">
             <span class="badge">386 lines</span>
@@ -4568,14 +4562,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>12_grainsize.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/12_grainsize.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>12_grainsize.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/12_grainsize.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/13_grain_crosscheck.py</div>
-            <div class="fdesc">diagnose the grain-size retrieval&#x27;s validation.</div>
+            <div class="fdesc">Diagnose the grain-size retrieval&#x27;s validation.</div>
           </div>
           <div class="meta-right">
             <span class="badge">178 lines</span>
@@ -4760,14 +4754,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>13_grain_crosscheck.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/13_grain_crosscheck.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>13_grain_crosscheck.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/13_grain_crosscheck.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/14_melt_classify.py</div>
-            <div class="fdesc">combined surface classification + melt-state retrieval, with the sub-pixel-water confound guarded from the start.</div>
+            <div class="fdesc">Combined surface classification + melt-state retrieval, with the sub-pixel-water confound guarded from the start.</div>
           </div>
           <div class="meta-right">
             <span class="badge">323 lines</span>
@@ -5097,14 +5091,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>14_melt_classify.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/14_melt_classify.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>14_melt_classify.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/14_melt_classify.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/15_degradation.py</div>
-            <div class="fdesc">what does Tanager&#x27;s hyperspectral resolution actually buy, versus a multispectral sensor (Sentinel-2)? The reproducible core result.</div>
+            <div class="fdesc">What does Tanager&#x27;s hyperspectral resolution actually buy, versus a multispectral sensor (Sentinel-2)? The reproducible core result.</div>
           </div>
           <div class="meta-right">
             <span class="badge">251 lines</span>
@@ -5362,14 +5356,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>15_degradation.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/15_degradation.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>15_degradation.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/15_degradation.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/16_albedo_stratified_grain.py</div>
-            <div class="fdesc">is the grain-size proxy real, or is it brightness in disguise? Resolves the reviewer&#x27;s Tier-1 objection.</div>
+            <div class="fdesc">Is the grain-size proxy real, or is it brightness in disguise? Resolves the reviewer&#x27;s Tier-1 objection.</div>
           </div>
           <div class="meta-right">
             <span class="badge">223 lines</span>
@@ -5599,14 +5593,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>16_albedo_stratified_grain.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/16_albedo_stratified_grain.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>16_albedo_stratified_grain.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/16_albedo_stratified_grain.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/17_aod_surface_coupling.py</div>
-            <div class="fdesc">quantify how Planet/ISOFIT&#x27;s retrieved aerosol optical depth couples to the surface over Arctic snow and ice. Converts the reviewer&#x27;s biggest liability into a headline, Planet-relevant finding.</div>
+            <div class="fdesc">Quantify how Planet/ISOFIT&#x27;s retrieved aerosol optical depth couples to the surface over Arctic snow and ice. Converts the reviewer&#x27;s biggest liability into a headline, Planet-relevant finding.</div>
           </div>
           <div class="meta-right">
             <span class="badge">179 lines</span>
@@ -5792,14 +5786,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>17_aod_surface_coupling.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/17_aod_surface_coupling.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>17_aod_surface_coupling.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/17_aod_surface_coupling.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/18_melt_positive_control.py</div>
-            <div class="fdesc">is the 970 nm liquid-water signal spectrally REAL and distinct from the grain feature, or an artifact? A non-circular control.</div>
+            <div class="fdesc">Is the 970 nm liquid-water signal spectrally REAL and distinct from the grain feature, or an artifact? A non-circular control.</div>
           </div>
           <div class="meta-right">
             <span class="badge">180 lines</span>
@@ -5986,14 +5980,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>18_melt_positive_control.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/18_melt_positive_control.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>18_melt_positive_control.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/18_melt_positive_control.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/19_per_floe_aggregation.py</div>
-            <div class="fdesc">the per-pixel uncertainty is wider than the between-class grain separation. Answer honestly: aggregate to physical units, where the interval shrinks. Turns the reviewer&#x27;s Tier-1B weakness into a result.</div>
+            <div class="fdesc">The per-pixel uncertainty is wider than the between-class grain separation. Answer honestly: aggregate to physical units, where the interval shrinks. Turns the reviewer&#x27;s Tier-1B weakness into a result.</div>
           </div>
           <div class="meta-right">
             <span class="badge">234 lines</span>
@@ -6234,14 +6228,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>19_per_floe_aggregation.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/19_per_floe_aggregation.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>19_per_floe_aggregation.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/19_per_floe_aggregation.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/20_melt_physical.py</div>
-            <div class="fdesc">re-test the liquid-water question with the PHYSICAL two-component model the field actually uses, replacing the ad-hoc ice-only model whose misfit made the previous 970 nm residual unattributable.</div>
+            <div class="fdesc">Re-test the liquid-water question with the PHYSICAL two-component model the field actually uses, replacing the ad-hoc ice-only model whose misfit made the previous 970 nm residual unattributable.</div>
           </div>
           <div class="meta-right">
             <span class="badge">281 lines</span>
@@ -6529,14 +6523,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>20_melt_physical.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/20_melt_physical.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>20_melt_physical.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/20_melt_physical.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/21_negative_area_autopsy.py</div>
-            <div class="fdesc">characterize the unphysical negative-band-area pixels the reviewer flagged (a low-NIR cluster around proxy ~ -2), determine their cause, and define a defensible mask rule.</div>
+            <div class="fdesc">Characterize the unphysical negative-band-area pixels the reviewer flagged (a low-NIR cluster around proxy ~ -2), determine their cause, and define a defensible mask rule.</div>
           </div>
           <div class="meta-right">
             <span class="badge">143 lines</span>
@@ -6686,14 +6680,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>21_negative_area_autopsy.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/21_negative_area_autopsy.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>21_negative_area_autopsy.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/21_negative_area_autopsy.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/22_vapor_attribution.py</div>
-            <div class="fdesc">is the scene-wide &quot;water loading&quot; from script 20 atmospheric water-vapor residual, or surface liquid water? A structural discrimination: add a narrow 941 nm vapor template to the SAME regression and ask which component survives.</div>
+            <div class="fdesc">Is the scene-wide &quot;water loading&quot; from script 20 atmospheric water-vapor residual, or surface liquid water? A structural discrimination: add a narrow 941 nm vapor template to the SAME regression and ask which component survives.</div>
           </div>
           <div class="meta-right">
             <span class="badge">231 lines</span>
@@ -6931,14 +6925,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>22_vapor_attribution.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/22_vapor_attribution.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>22_vapor_attribution.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/22_vapor_attribution.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/23_sensor_ladder.py</div>
-            <div class="fdesc">how much of the cryosphere-state spectral signal does each spaceborne sensor retain? A graded comparison across the real fleet, replacing the structurally-zero Sentinel-2 experiment with an actual gradient.</div>
+            <div class="fdesc">How much of the cryosphere-state spectral signal does each spaceborne sensor retain? A graded comparison across the real fleet, replacing the structurally-zero Sentinel-2 experiment with an actual gradient.</div>
           </div>
           <div class="meta-right">
             <span class="badge">190 lines</span>
@@ -7135,14 +7129,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>23_sensor_ladder.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/23_sensor_ladder.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>23_sensor_ladder.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/23_sensor_ladder.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/24_multiscene_ac_survey.py</div>
-            <div class="fdesc">do the two atmospheric-correction diagnostics replicate across scenes, or are they a one-scene anomaly? Runs both metrics on any cached Tanager cube with NO pipeline dependencies (no segmentation, no DEM), so the open catalog&#x27;s cryosphere scenes can be surveyed directly.</div>
+            <div class="fdesc">Do the two atmospheric-correction diagnostics replicate across scenes, or are they a one-scene anomaly? Runs both metrics on any cached Tanager cube with NO pipeline dependencies (no segmentation, no DEM), so the open catalog&#x27;s cryosphere scenes can be surveyed directly.</div>
           </div>
           <div class="meta-right">
             <span class="badge">312 lines</span>
@@ -7461,14 +7455,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>24_multiscene_ac_survey.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/24_multiscene_ac_survey.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>24_multiscene_ac_survey.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/24_multiscene_ac_survey.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/25_emit_notch_crosscheck.py</div>
-            <div class="fdesc">is the 941 nm vapor-core notch Tanager-specific, or generic to the ISOFIT-family vapor stage? Runs the identical decomposition on an EMIT L2A reflectance granule over bright snow/ice.</div>
+            <div class="fdesc">Is the 941 nm vapor-core notch Tanager-specific, or generic to the ISOFIT-family vapor stage? Runs the identical decomposition on an EMIT L2A reflectance granule over bright snow/ice.</div>
           </div>
           <div class="meta-right">
             <span class="badge">199 lines</span>
@@ -7674,14 +7668,14 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>25_emit_notch_crosscheck.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/25_emit_notch_crosscheck.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>25_emit_notch_crosscheck.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/25_emit_notch_crosscheck.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/26_fetch_scenes.py</div>
-            <div class="fdesc">fetch ortho_sr_hdf5 assets for open-catalog STAC items into cache/, with resumable transfers so a dropped multi-GB download continues instead of restarting.</div>
+            <div class="fdesc">Fetch ortho_sr_hdf5 assets for open-catalog STAC items into cache/, with resumable transfers so a dropped multi-GB download continues instead of restarting.</div>
           </div>
           <div class="meta-right">
             <span class="badge">188 lines</span>
@@ -7876,18 +7870,18 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>26_fetch_scenes.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/26_fetch_scenes.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>26_fetch_scenes.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/26_fetch_scenes.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
     </section>
     <section class="stage" id="utils">
       <div class="stage-h"><span class="st-n">helpers</span><h2>Figure &amp; utility scripts</h2></div>
-      <p style="font-family:var(--sans);font-size:.92rem;color:var(--ink-soft);margin:.2rem 0 1.2rem">Compose the submission's hero figures from saved arrays, and fetch scene thumbnails.</p>
+      <p>Compose the submission's hero figures from saved arrays, and fetch scene thumbnails.</p>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/make_hero_figures.py</div>
-            <div class="fdesc">build the submission&#x27;s HERO figures from saved outputs.</div>
+            <div class="fdesc">Build the submission&#x27;s HERO figures from saved outputs.</div>
           </div>
           <div class="meta-right">
             <span class="badge">146 lines</span>
@@ -8040,11 +8034,11 @@ def main():
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></div>
-        <div class="srcbar"><span>make_hero_figures.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/make_hero_figures.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>make_hero_figures.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/make_hero_figures.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">scripts/get_baffin_thumb.py</div>
             <div class="fdesc">Fetch and display one Tanager scene thumbnail by scene id or item URL.</div>
@@ -8093,15 +8087,15 @@ def main():
 if __name__ == &quot;__main__&quot;:
     main()
 </code></pre></div>
-        <div class="srcbar"><span>get_baffin_thumb.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/get_baffin_thumb.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>get_baffin_thumb.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/scripts/get_baffin_thumb.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
     </section>
     <section class="stage" id="tests">
       <div class="stage-h"><span class="st-n">validation</span><h2>Tests</h2></div>
-      <p style="font-family:var(--sans);font-size:.92rem;color:var(--ink-soft);margin:.2rem 0 1.2rem">Synthetic, known-answer tests for the numerical primitives. No network, no data.</p>
+      <p>Synthetic, known-answer tests for the numerical primitives. No network, no data.</p>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">tests/test_primitives.py</div>
             <div class="fdesc">Synthetic, known-answer tests for the numerical primitives. No network, no data. Run: python tests/test_primitives.py</div>
@@ -8223,15 +8217,15 @@ check(&quot;conformal classification coverage &gt;= 90%&quot;, cov_c &gt;= 0.89,
 print(f&quot;\n{sum(ok)}/{len(ok)} checks passed&quot;)
 sys.exit(0 if all(ok) else 1)
 </code></pre></div>
-        <div class="srcbar"><span>test_primitives.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/tests/test_primitives.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>test_primitives.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/tests/test_primitives.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
     </section>
     <section class="stage" id="examples">
       <div class="stage-h"><span class="st-n">on-ramp</span><h2>Examples</h2></div>
-      <p style="font-family:var(--sans);font-size:.92rem;color:var(--ink-soft);margin:.2rem 0 1.2rem">A standalone on-ramp that proves the surface classes are spectrally separable before any modelling, runnable on synthetic data with no scene.</p>
+      <p>A standalone on-ramp that proves the surface classes are spectrally separable before any modelling, runnable on synthetic data with no scene.</p>
       <details class="card">
         <summary>
-          <span class="chev">▶</span>
+          
           <div>
             <div class="fname">examples/run_separability.py</div>
             <div class="fdesc">Task 2 on-ramp: prove the classes are distinct.</div>
@@ -8379,7 +8373,7 @@ def main():
 if __name__ == &quot;__main__&quot;:
     main()
 </code></pre></div>
-        <div class="srcbar"><span>run_separability.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/examples/run_separability.py" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <div class="srcbar"><span>run_separability.py</span><a href="https://github.com/alecbiles-code/tanager-ice/blob/main/examples/run_separability.py" target="_blank" rel="noopener">View on GitHub</a></div>
       </details>
     </section>
 
@@ -8387,10 +8381,10 @@ if __name__ == &quot;__main__&quot;:
 </div>
 
 <footer class="foot">
-  <div class="foot-inner">
-    <p><b>The Polar Gap</b> · Full pipeline and tests at
-    <a href="https://github.com/alecbiles-code/tanager-ice" target="_blank" rel="noopener">github.com/alecbiles-code/tanager-ice</a><br>
-    By Alec Biles · Scene 20250606_181248_58_4001</p>
+  <div class="wrap">
+    <p>Alec Biles. Scene 20250606_181248_58_4001, Baffin Island, Nunavut.</p>
+    <p><a href="https://github.com/alecbiles-code/tanager-ice">Source on GitHub</a></p>
+    <p><a href="index.html">Read the memo</a></p>
   </div>
 </footer>
 
